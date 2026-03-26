@@ -1,0 +1,39 @@
+# RAG Pipeline Configuration
+# Change these values to run different experiments
+
+llm:
+  # --- Provider: "groq" (free), "openai" (paid), or "ollama" (local, needs GPU) ---
+  provider: "openai"
+  model: "gpt-4o-mini"
+  temperature: 0.3
+  base_url: "https://api.openai.com/v1"
+
+  # Groq (free, fast):
+  # provider: "groq"
+  # model: "llama-3.3-70b-versatile"
+  # base_url: "https://api.groq.com/openai/v1"
+
+  # Ollama (local, needs GPU):
+  # provider: "ollama"
+  # model: "qwen3.5:4b"
+  # base_url: "http://localhost:11434/v1"
+
+embedding:
+  model: "all-MiniLM-L6-v2"    # sentence-transformers model
+  alternative: "all-mpnet-base-v2"
+
+chunking:
+  chunk_size: 2000
+  chunk_overlap: 200
+
+retrieval:
+  top_k: 5
+  collection_name: "financebench"
+
+vector_store:
+  type: "qdrant"
+  path: ":memory:"              # in-memory (no lock conflicts between notebooks)
+
+mlflow:
+  tracking_uri: "sqlite:///mlruns.db"   # SQLite, resolved to absolute path by config.py
+  experiment_name: "rag-bootcamp"
