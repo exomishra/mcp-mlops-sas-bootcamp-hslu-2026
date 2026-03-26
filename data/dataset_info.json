@@ -1,0 +1,16 @@
+{
+  "name": "FinanceBench",
+  "source": "https://huggingface.co/datasets/PatronusAI/financebench",
+  "description": "Real financial QA over public company filings (10-Ks, 10-Qs, 8-Ks, earnings reports)",
+  "subset": "open (150 questions), filtered to 4 companies",
+  "companies": [
+    "Best Buy",
+    "MGM Resorts",
+    "PepsiCo",
+    "Amcor"
+  ],
+  "num_questions": 35,
+  "document_types": ["10-K", "10-Q", "8-K", "Earnings Report"],
+  "format": "PDF (parsed with Docling)",
+  "notes": "PDFs are stored in data/pdfs/. Eval questions are in data/eval_questions.json."
+}
